@@ -304,6 +304,7 @@ forgejo.org/services/project
 	RemoveIssueFromProject
 
 forgejo.org/services/repository
+	DeleteCollaboration
 	IsErrForkAlreadyExist
 
 forgejo.org/services/repository/files
