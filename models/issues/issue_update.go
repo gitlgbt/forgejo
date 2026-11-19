@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"time"
 
 	"forgejo.org/models/db"
 	"forgejo.org/models/organization"
@@ -21,11 +22,14 @@ import (
 	user_model "forgejo.org/models/user"
 	"forgejo.org/modules/git"
 	"forgejo.org/modules/references"
+	"forgejo.org/modules/setting"
 	api "forgejo.org/modules/structs"
 	"forgejo.org/modules/timeutil"
 	"forgejo.org/modules/util"
 	"forgejo.org/services/stats"
 
+	"code.forgejo.org/xorm/xorm"
+	"github.com/mattn/go-jsd"
 	"xorm.io/builder"
 )
 
@@ -314,10 +318,70 @@ type NewIssueOptions struct {
 	IsPull      bool
 }
 
+func IssueThrottledContent(opts NewIssueOptions) bool {
+	for _, keyword := range []string{"Critical", "Urgent", "Inconsistent"} {
+		if strings.Contains(opts.Issue.Title, keyword) {
+			return true
+		}
+	}
+	if strings.Contains(opts.Issue.Content, "@") {
+		return true
+	}
+	refCnt := strings.Count(opts.Issue.Content, "http")
+	return refCnt > 0 && refCnt > strings.Count(opts.Issue.Content, setting.AppURL)
+}
+
+func UserFirstIssueTime(ctx context.Context, doer *user_model.User) timeutil.TimeStamp {
+	firstIssue := &Issue{}
+	ok, _ := db.GetEngine(ctx).Table("issue").Where("poster_id = ?", doer.ID).OrderBy("created_unix ASC").Get(firstIssue)
+	if !ok {
+		return timeutil.TimeStamp(0)
+	}
+	return firstIssue.CreatedUnix
+}
+
 // NewIssueWithIndex creates issue with given index
 func NewIssueWithIndex(ctx context.Context, doer *user_model.User, opts NewIssueOptions) (err error) {
 	e := db.GetEngine(ctx)
 	opts.Issue.Title = strings.TrimSpace(opts.Issue.Title)
+
+	if !opts.Repo.HasFlag(ctx, "disable-ratelimit") {
+		// codeberg specific
+		var factor int64 = 3
+		if time.Since(doer.CreatedUnix.AsTime()) > time.Second*86400*180 {
+			factor += 3
+		}
+		if IssueThrottledContent(opts) || UserFirstIssueTime(ctx, doer).AsTime().Unix() < time.Now().Unix()-3600 {
+			factor -= 2
+		}
+
+		// Check for similairy named issues in the last hour.
+		var titles []string
+		similairTitles := 0
+		_ = e.Table("issue").Select("name").Where("poster_id = ?", doer.ID).And("created_unix>?", time.Now().Unix()-3600).Find(&titles)
+		for _, title := range titles {
+			if jsd.StringSimilarity(title, opts.Issue.Title) > 0.9 {
+				similairTitles++
+			}
+		}
+
+		if similairTitles >= 2 {
+			return fmt.Errorf("NewIssue: %q posted 2 similairy named issues in the last hour: %w", doer.Name, util.ErrRateLimit)
+		}
+
+		if count5m, _ := e.Table("issue").Where("poster_id = ?", doer.ID).And("created_unix>?", time.Now().Unix()-300).Count(new(Issue)); count5m > 4*factor {
+			return fmt.Errorf("NewIssue: %q posted %d issues in under 5 minutes: %w", doer.Name, count5m, util.ErrRateLimit)
+		}
+		if count10m, _ := e.Table("issue").Where("poster_id = ?", doer.ID).And("created_unix>?", time.Now().Unix()-600).Count(new(Issue)); count10m > 6*factor {
+			return fmt.Errorf("NewIssue: %q posted %d issues in under 10 minutes: %w", doer.Name, count10m, util.ErrRateLimit)
+		}
+		if count30m, _ := e.Table("issue").Where("poster_id = ?", doer.ID).And("created_unix>?", time.Now().Unix()-1800).Count(new(Issue)); count30m > 10*factor {
+			return fmt.Errorf("NewIssue: %q posted %d issues in under 30 minutes: %w", doer.Name, count30m, util.ErrRateLimit)
+		}
+		if count30m, _ := e.Table("issue").Where("repo_id = ?", opts.Repo.ID).And("created_unix>?", time.Now().Unix()-1800).Count(new(Issue)); count30m > 10*factor {
+			return fmt.Errorf("NewIssue: repo %q got %d issues in 30 minutes: %w", opts.Repo.FullName(), count30m, util.ErrRateLimit)
+		}
+	}
 
 	if opts.Issue.MilestoneID > 0 {
 		milestone, err := GetMilestoneByRepoID(ctx, opts.Issue.RepoID, opts.Issue.MilestoneID)
@@ -407,37 +471,34 @@ func NewIssueWithIndex(ctx context.Context, doer *user_model.User, opts NewIssue
 // NewIssue creates new issue with labels for repository.
 // The title will be cut off at 255 characters if it's longer than 255 characters.
 func NewIssue(ctx context.Context, repo *repo_model.Repository, issue *Issue, labelIDs []int64, uuids []string) (err error) {
-	ctx, committer, err := db.TxContext(ctx)
-	if err != nil {
-		return err
-	}
-	defer committer.Close()
-
-	idx, err := db.GetNextResourceIndex(ctx, "issue_index", repo.ID)
-	if err != nil {
-		return fmt.Errorf("generate issue index failed: %w", err)
-	}
-
-	issue.Index = idx
-	issue.Title, _ = util.SplitStringAtByteN(issue.Title, 255)
-
-	if err = NewIssueWithIndex(ctx, issue.Poster, NewIssueOptions{
-		Repo:        repo,
-		Issue:       issue,
-		LabelIDs:    labelIDs,
-		Attachments: uuids,
-	}); err != nil {
-		if repo_model.IsErrUserDoesNotHaveAccessToRepo(err) {
-			return err
+	return db.RetryTx(ctx, db.RetryConfig{
+		AttemptCount: 3,
+		ErrorIs:      []error{xorm.ErrDeadlock},
+	}, func(ctx context.Context) error {
+		idx, err := db.GetNextResourceIndex(ctx, "issue_index", repo.ID)
+		if err != nil {
+			return fmt.Errorf("generate issue index failed: %w", err)
 		}
-		return fmt.Errorf("newIssue: %w", err)
-	}
 
-	if err = committer.Commit(); err != nil {
-		return fmt.Errorf("Commit: %w", err)
-	}
+		issue.Index = idx
+		issue.Title, _ = util.SplitStringAtByteN(issue.Title, 255)
 
-	return nil
+		if err = NewIssueWithIndex(ctx, issue.Poster, NewIssueOptions{
+			Repo:        repo,
+			Issue:       issue,
+			LabelIDs:    labelIDs,
+			Attachments: uuids,
+		}); err != nil {
+			if repo_model.IsErrUserDoesNotHaveAccessToRepo(err) || errors.Is(err, util.ErrRateLimit) {
+				return err
+			}
+			if err.Error() == "Error 1205 (HY000): Lock wait timeout exceeded; try restarting transaction" {
+				return xorm.ErrDeadlock
+			}
+			return fmt.Errorf("newIssue: %w", err)
+		}
+		return nil
+	})
 }
 
 // UpdateIssueMentions updates issue-user relations for mentioned users.
@@ -490,6 +551,20 @@ func FindAndUpdateIssueMentions(ctx context.Context, issue *Issue, doer *user_mo
 	if err = UpdateIssueMentions(ctx, issue.ID, mentions); err != nil {
 		return nil, fmt.Errorf("UpdateIssueMentions [%d]: %w", issue.ID, err)
 	}
+
+	// codeberg-specific
+	maxMentions := 3
+	if time.Since(doer.CreatedUnix.AsTime()) > time.Hour*24*720 {
+		maxMentions = 20
+	} else if time.Since(doer.CreatedUnix.AsTime()) > time.Hour*24*360 {
+		maxMentions = 10
+	} else if time.Since(doer.CreatedUnix.AsTime()) > time.Hour*24*180 {
+		maxMentions = 5
+	}
+	if len(mentions) > maxMentions {
+		mentions = nil
+	}
+
 	return mentions, err
 }
 
