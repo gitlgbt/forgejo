@@ -148,9 +148,25 @@ func getKeyCheckMessage(
 		instanceName = strings.Join(appNameParts, " ")
 	}
 
+	// added fryrvo fish ascii art for ssh login failure
 	msgTmpl := "Hi there%s! You've successfully authenticated with the %s, but %s " +
 		"does not provide shell access.\nIf this is unexpected, please log in with password and " +
-		"setup %s under another user."
+		"setup %s under another user.\n" +
+		"\n" +
+		"\n                            .###" +
+		"\n                              .." +
+		"\n                           +#+" +
+		"\n  .+.         .+###+      .##+" +
+		"\n +###+    .+#########+" +
+		"\n########################+" +
+		"\n +###################..####." +
+		"\n   ########################+" +
+		"\n   .#####################." +
+		"\n  +####################." +
+		"\n  +#####++   .######+" +
+		"\n   +++         .+#+" +
+		"\n\n  blub! fish fish!!" +
+		"\n"
 	username := ""
 	var authenticatedWith string
 	switch key.Type {
