@@ -1,7 +1,27 @@
 <div align="center">
-    <img src="./assets/logo.svg" alt="" width="192" align="center" />
-    <h1 align="center">Welcome to Forgejo</h1>
+  <img src="https://usercontent.git.lgbt/gitlgbt/org/main/branding/svg/forge.svg" alt="gitlgbt forge logo" width="192" />
+  <h1>gitlgbt/forgejo</h1>
+  <p><strong>Source code for <a href="https://git.lgbt">git.lgbt</a></strong></p>
 </div>
+
+## gitlgbt/forgejo
+
+> [!NOTE]
+>gitlgbt/forgejo is a customized version of [Forgejo](https://forgejo.org) made for git.lgbt
+><br>
+>building upon modifications from [many project](/NOTICE.md) be sure to check them out
+
+> [!NOTE]
+>Unless otherwise noted, this project is licensed under the
+[GNU General Public License v3.0 or later](LICENSE) (GPL-3.0-or-later),
+the same license as Forgejo. 
+
+> [!NOTE]
+> some ui customization are at [gitlgbt/theme](https://git.lgbt/gitlgbt/theme)
+> <br>
+> and are not include here
+
+---
 
 Hi there! Tired of big platforms playing monopoly?
 Providing Git hosting for your project, friends, company or community?
