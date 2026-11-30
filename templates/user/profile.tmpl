@@ -74,7 +74,10 @@
 						{{end}}
 					{{end}}
 				{{else}}
-					{{template "shared/repo_search" .}}
+					{{if and (eq .TabName "repositories") .HeatmapData}}
+                    {{template "user/heatmap" .}}
+                    {{end}}
+                    {{template "shared/repo_search" .}}
 					{{template "explore/repo_list" .}}
 					{{template "base/paginate" .}}
 				{{end}}
