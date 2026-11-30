@@ -92,7 +92,7 @@ var UI = struct {
 	FontPreviewEnabled:  true,
 	FontPreviewPangram:  "The quick brown fox jumps over the lazy dog",
 	DefaultTheme:        `gitdotlgbt-auto`,
-	Themes:              []string{`forgejo-auto`, `forgejo-light`, `forgejo-dark`, `gitea-auto`, `gitea-light`, `gitea-dark`, `gitdotlgbt-auto`, `gitdotlgbt-light`, `gitdotlgbt-dark`},
+	Themes:              []string{`gitdotlgbt-auto`, `gitdotlgbt-light`, `gitdotlgbt-dark`, `fryrvo-auto`, `fryrvo-light`, `fryrvo-dark`, `forgejo-auto`, `forgejo-light`, `forgejo-dark`, `gitea-auto`, `gitea-light`, `gitea-dark`},
 	Reactions:           []string{`+1`, `-1`, `laugh`, `hooray`, `confused`, `heart`, `rocket`, `eyes`},
 	CustomEmojis:        []string{`git`, `gitea`, `codeberg`, `gitlab`, `github`, `gogs`, `forgejo`},
 	ExploreDefaultSort:  "recentupdate",
