@@ -7,6 +7,7 @@
 		{{end}}
 	</h4>
 	<div class="ui attached segment">
+		{{template "shared/gitlgbt_auth_notice" (dict "Notice" (.SystemConfig.SignupNotice.Value ctx) "ID" "signup-notice")}}
 		<form class="ui form" action="{{.SignUpLink}}" method="post">
 			{{if or (not .LinkAccountMode) (and .LinkAccountMode .LinkAccountModeRegister)}}
 			{{template "base/alert" .}}
@@ -62,7 +63,6 @@
 
 			{{template "user/auth/oauth_container" .}}
 		</form>
-		{{template "shared/gitlgbt_auth_notice" (dict "Notice" (.SystemConfig.SignupNotice.Value ctx) "ID" "signup-notice")}}
 	</div>
 </div>
 
