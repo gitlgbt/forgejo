@@ -32,28 +32,26 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+<br>
+<br>
+git.lgbt's own non-code assets (such as logos and graphics file) are licensed under the
 
-
-Some files originate from projects under other
+[Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0) unless otherwise noted.
+Third-party assets retain their respective licenses.
+<br>
+Some files and assets originate from projects under other
 licenses (such as Gitea and Gogs, which are MIT licensed). Those files keep
 their original license headers and copyright notices.
 <br>
 <br>
-<br>
-<br>
-This repository contains code from:
-
-- [Forgejo](https://codeberg.org/forgejo/forgejo)
-- [git.gay's Forgejo fork](https://git.gay/gitgay/forgejo)
-- [Codefloe's Forgejo fork](https://codefloe.com/codefloe/forgejo-codefloe)
-- [CodeBerg's Forgejo fork](https://codeberg.org/Codeberg-Infrastructure/forgejo)
-- [Gitea](https://github.com/go-gitea/gitea)
-- [Gogs](https://github.com/gogs/gogs)
-<br>
-<br>
-Copyright (C) 2026 git.lgbt Authors and contributors All rights reserved.
+Copyright (C) 2026 git.lgbt Authors and contributors
 <br>
 License under MIT
+<br>
+<br>
+Copyright (C) 2026 git.lgbt Authors and contributors (assets)
+<br>
+Licensed under CC-BY-4.0
 <br>
 <br>
 Copyright (C) The git.gay Authors and contributors
@@ -79,3 +77,14 @@ License under MIT
 Copyright (C) The Gogs Authors
 <br>
 License under MIT
+<br>
+<br>
+This repository contains code from:
+
+- [Forgejo](https://codeberg.org/forgejo/forgejo)
+- [git.gay's Forgejo fork](https://git.gay/gitgay/forgejo)
+- [Codefloe's Forgejo fork](https://codefloe.com/codefloe/forgejo-codefloe)
+- [CodeBerg's Forgejo fork](https://codeberg.org/Codeberg-Infrastructure/forgejo)
+- [Gitea](https://github.com/go-gitea/gitea)
+- [Gogs](https://github.com/gogs/gogs)
+<br>

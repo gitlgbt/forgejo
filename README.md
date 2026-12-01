@@ -16,11 +16,6 @@
 [GNU General Public License v3.0 or later](LICENSE) (GPL-3.0-or-later),
 the same license as Forgejo. 
 
-> [!NOTE]
-> some ui customization are at [gitlgbt/theme](https://git.lgbt/gitlgbt/theme)
-> <br>
-> and are not include here
-
 ---
 
 Hi there! Tired of big platforms playing monopoly?
