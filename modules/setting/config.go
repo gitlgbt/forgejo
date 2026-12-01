@@ -54,6 +54,8 @@ type RepositoryStruct struct {
 
 type ConfigStruct struct {
 	Announcement *config.Value[Announcements]
+	SigninNotice *config.Value[string]
+	SignupNotice *config.Value[string]
 	Picture      *PictureStruct
 	Repository   *RepositoryStruct
 }
@@ -67,6 +69,8 @@ func initDefaultConfig() {
 	config.SetCfgSecKeyGetter(&cfgSecKeyGetter{})
 	defaultConfig = &ConfigStruct{
 		Announcement: config.ValueJSON[Announcements]("gitlgbt.announcement"),
+		SigninNotice: config.ValueJSON[string]("gitlgbt.signin_notice"),
+		SignupNotice: config.ValueJSON[string]("gitlgbt.signup_notice"),
 		Picture: &PictureStruct{
 			DisableGravatar:       config.ValueJSON[bool]("picture.disable_gravatar").WithFileConfig(config.CfgSecKey{Sec: "picture", Key: "DISABLE_GRAVATAR"}),
 			EnableFederatedAvatar: config.ValueJSON[bool]("picture.enable_federated_avatar").WithFileConfig(config.CfgSecKey{Sec: "picture", Key: "ENABLE_FEDERATED_AVATAR"}),

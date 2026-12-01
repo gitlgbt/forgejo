@@ -43,6 +43,7 @@
 				</button>
 			</div>
 		</form>
+		{{template "shared/gitlgbt_auth_notice" (dict "Notice" (.SystemConfig.SigninNotice.Value ctx) "ID" "signin-notice")}}
 		{{end}}
 
 		{{template "custom/signin_mid"}}

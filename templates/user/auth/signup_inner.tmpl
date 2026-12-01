@@ -62,6 +62,7 @@
 
 			{{template "user/auth/oauth_container" .}}
 		</form>
+		{{template "shared/gitlgbt_auth_notice" (dict "Notice" (.SystemConfig.SignupNotice.Value ctx) "ID" "signup-notice")}}
 	</div>
 </div>
 

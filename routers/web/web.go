@@ -1033,6 +1033,8 @@ func registerRoutes(m *web.Route) {
 
 		m.Post("/announcements/preview", web.Bind(structs.MarkupOption{}), misc.Markup)
 		m.Combo("/announcements").Get(admin.Announcements).Post(web.Bind(forms.AdminAnnouncementForm{}), admin.AnnouncementsPost)
+		m.Combo("/announcements/signup").Get(admin.SignupNotice).Post(web.Bind(forms.AdminAuthNoticeForm{}), admin.SignupNoticePost)
+		m.Combo("/announcements/signin").Get(admin.SigninNotice).Post(web.Bind(forms.AdminAuthNoticeForm{}), admin.SigninNoticePost)
 
 		m.Group("/actions", func() {
 			m.Get("", admin.RedirectToDefaultSetting)
