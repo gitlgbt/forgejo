@@ -62,6 +62,7 @@ import (
 	repo_service "forgejo.org/services/repository"
 
 	"code.forgejo.org/go-chi/binding"
+	"xorm.io/builder"
 )
 
 const (
@@ -2690,6 +2691,7 @@ func SearchIssues(ctx *context.Context) {
 
 	var (
 		repoIDs   []int64
+		repoCond  builder.Cond
 		allPublic bool
 	)
 	{
@@ -2746,6 +2748,7 @@ func SearchIssues(ctx *context.Context) {
 			allPublic = true
 			opts.AllPublic = false // set it false to avoid returning too many repos, we could filter by indexer
 		}
+		repoCond = builder.In("repo_id", builder.Select("id").From("repository").Where(repo_model.SearchRepositoryCondition(opts)))
 		repoIDs, _, err = repo_model.SearchRepositoryIDs(ctx, opts)
 		if err != nil {
 			log.Error("SearchRepositoryIDs: %v", err)
@@ -2820,6 +2823,7 @@ func SearchIssues(ctx *context.Context) {
 			Page:     ctx.FormInt("page"),
 			PageSize: limit,
 		},
+		RepoCond:            optional.Some(repoCond),
 		RepoIDs:             repoIDs,
 		AllPublic:           allPublic,
 		IsPull:              isPull,
@@ -3167,6 +3171,10 @@ func NewComment(ctx *context.Context) {
 
 	var comment *issues_model.Comment
 	defer func() {
+		if ctx.Written() {
+			return
+		}
+
 		// Check if issue admin/poster changes the status of issue.
 		if (ctx.Repo.CanWriteIssuesOrPulls(issue.IsPull) || (ctx.IsSigned && issue.IsPoster(ctx.Doer.ID))) &&
 			(form.Status == "reopen" || form.Status == "close") &&

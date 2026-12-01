@@ -304,6 +304,7 @@ forgejo.org/services/project
 	RemoveIssueFromProject
 
 forgejo.org/services/repository
+	DeleteCollaboration
 	IsErrForkAlreadyExist
 
 forgejo.org/services/repository/files
@@ -318,4 +319,3 @@ forgejo.org/services/stats
 
 forgejo.org/services/webhook
 	NewNotifier
-

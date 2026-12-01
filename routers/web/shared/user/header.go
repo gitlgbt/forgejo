@@ -6,6 +6,7 @@ package user
 
 import (
 	"net/url"
+	"strings"
 
 	"forgejo.org/models/db"
 	"forgejo.org/models/organization"
@@ -96,10 +97,47 @@ func PrepareContextForProfileBigAvatar(ctx *context.Context) {
 	}
 }
 
+func profileRepoNames(ctx *context.Context) []string {
+	if ctx.ContextUser.IsOrganization() {
+		return []string{ctx.ContextUser.Name, "org", ".org", "organization", ".organization", "gitlgbt", ".gitlgbt", context.OwnerProfileRepositoryName}
+	}
+	return []string{ctx.ContextUser.Name, "user", ".user", "gitlgbt", ".gitlgbt", context.OwnerProfileRepositoryName}
+}
+
 func FindUserProfileReadme(ctx *context.Context, doer *user_model.User) (profileDbRepo *repo_model.Repository, profileGitRepo *git.Repository, profileReadmeBlob *git.Blob, profileFunding *funding_service.RepoFunding, profileClose func()) {
-	profileDbRepo, err := repo_model.GetRepositoryByName(ctx, ctx.ContextUser.ID, context.OwnerProfileRepositoryName)
+	names := profileRepoNames(ctx)
+	for _, name := range names[:len(names)-1] {
+		dbRepo, gitRepo, blob, funding, closeRepo := findProfileReadme(ctx, doer, name)
+		if blob != nil {
+			return dbRepo, gitRepo, blob, funding, closeRepo
+		}
+		closeRepo()
+	}
+	return findProfileReadme(ctx, doer, names[len(names)-1])
+}
+
+func findProfileReadmeEntry(ctx *context.Context, commit *git.Commit, entries []*git.TreeEntry) (*git.TreeEntry, error) {
+	for _, e := range entries {
+		if !e.IsDir() || !strings.EqualFold(e.Name(), context.OwnerProfileRepositoryName) {
+			continue
+		}
+		if sub, err := commit.SubTree(e.Name()); err == nil {
+			if subEntries, err := sub.ListEntries(); err == nil {
+				if _, readme, err := repo.FindReadmeFileInEntries(ctx, subEntries, true); err == nil && readme != nil {
+					return readme, nil
+				}
+			}
+		}
+		break
+	}
+	_, readme, err := repo.FindReadmeFileInEntries(ctx, entries, true)
+	return readme, err
+}
+
+func findProfileReadme(ctx *context.Context, doer *user_model.User, repoName string) (profileDbRepo *repo_model.Repository, profileGitRepo *git.Repository, profileReadmeBlob *git.Blob, profileFunding *funding_service.RepoFunding, profileClose func()) {
+	profileDbRepo, err := repo_model.GetRepositoryByName(ctx, ctx.ContextUser.ID, repoName)
 	if err == nil {
-		// Don't show profile content if .profile repository is a fork or private
+		// Don't show profile content if the repository is a fork or private
 		if profileDbRepo.IsFork || profileDbRepo.IsPrivate {
 			return nil, nil, nil, nil, func() {}
 		}
@@ -123,7 +161,7 @@ func FindUserProfileReadme(ctx *context.Context, doer *user_model.User) (profile
 						if err != nil {
 							log.Error("FindUserProfileReadme failed to list entries: %v", err)
 						} else {
-							_, readmeEntry, err := repo.FindReadmeFileInEntries(ctx, entries, true)
+							readmeEntry, err := findProfileReadmeEntry(ctx, commit, entries)
 							if err != nil {
 								log.Error("FindUserProfileReadme failed to find readme in entries: %v", err)
 							} else if readmeEntry != nil {

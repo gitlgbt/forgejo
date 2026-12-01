@@ -64,7 +64,6 @@ import (
 	chi_middleware "github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/cors"
 	"github.com/klauspost/compress/gzhttp"
-	"github.com/prometheus/client_golang/prometheus"
 )
 
 var GzipMinSize = gzhttp.DefaultMinSize
@@ -403,7 +402,7 @@ func Routes() *web.Route {
 	}
 
 	if setting.Metrics.Enabled {
-		prometheus.MustRegister(metrics.NewCollector())
+		metrics.Register()
 		routes.Get("/metrics", gzipMid, Metrics)
 	}
 
@@ -755,6 +754,7 @@ func registerRoutes(m *web.Route) {
 	m.Group("/user/settings", func() {
 		m.Get("", user_setting.Profile)
 		m.Post("", web.Bind(forms.UpdateProfileForm{}), user_setting.ProfilePost)
+		m.Post("/markup", web.Bind(structs.MarkupOption{}), misc.Markup)
 		m.Get("/change_password", auth.MustChangePassword)
 		m.Post("/change_password", web.Bind(forms.MustChangePasswordForm{}), auth.MustChangePasswordPost)
 		m.Post("/avatar", web.Bind(forms.AvatarForm{}), user_setting.AvatarPost)
@@ -960,6 +960,16 @@ func registerRoutes(m *web.Route) {
 			m.Post("/{userid}/avatar/delete", admin.DeleteAvatar)
 		})
 
+		m.Group("/badges", func() {
+			m.Get("", admin.Badges)
+			m.Combo("/new").Get(admin.NewBadge).Post(web.Bind(forms.AdminCreateBadgeForm{}), admin.NewBadgePost)
+			m.Get("/slug/{badge_slug}", admin.ViewBadge)
+			m.Combo("/slug/{badge_slug}/edit").Get(admin.EditBadge).Post(web.Bind(forms.AdminEditBadgeForm{}), admin.EditBadgePost)
+			m.Post("/slug/{badge_slug}/delete", admin.DeleteBadge)
+			m.Combo("/slug/{badge_slug}/users").Get(admin.BadgeUsers).Post(admin.BadgeUsersPost)
+			m.Post("/slug/{badge_slug}/users/delete", admin.DeleteBadgeUser)
+		})
+
 		m.Group("/emails", func() {
 			m.Get("", admin.Emails)
 			m.Post("/activate", admin.ActivateEmail)
@@ -1020,6 +1030,11 @@ func registerRoutes(m *web.Route) {
 				m.Post("/delete", admin.DeleteApplication)
 			})
 		}, oauth2Enabled)
+
+		m.Post("/announcements/preview", web.Bind(structs.MarkupOption{}), misc.Markup)
+		m.Combo("/announcements").Get(admin.Announcements).Post(web.Bind(forms.AdminAnnouncementForm{}), admin.AnnouncementsPost)
+		m.Combo("/announcements/signup").Get(admin.SignupNotice).Post(web.Bind(forms.AdminAuthNoticeForm{}), admin.SignupNoticePost)
+		m.Combo("/announcements/signin").Get(admin.SigninNotice).Post(web.Bind(forms.AdminAuthNoticeForm{}), admin.SigninNoticePost)
 
 		m.Group("/actions", func() {
 			m.Get("", admin.RedirectToDefaultSetting)
@@ -1423,7 +1438,11 @@ func registerRoutes(m *web.Route) {
 	// Grouping for those endpoints that do require authentication
 	m.Group("/{username}/{reponame}", func() {
 		if !setting.Repository.DisableForks {
-			m.Combo("/fork", reqRepoCodeReader).Get(repo.Fork).
+			m.Combo("/fork", reqRepoCodeReader, func(ctx *context.Context) {
+				if ctx.Data["DiscouragesForking"].(bool) {
+					ctx.Redirect("https://forgejo.org/docs/latest/user/agit-support/")
+				}
+			}).Get(repo.Fork).
 				Post(web.Bind(forms.CreateRepoForm{}), repo.ForkPost)
 		}
 		m.Group("/issues", func() {
@@ -1549,6 +1568,7 @@ func registerRoutes(m *web.Route) {
 
 	// Tags
 	m.Group("/{username}/{reponame}", func() {
+		m.Get("/repo-switcher/list", repo.SwitcherList)
 		m.Group("/tags", func() {
 			m.Get("", repo.TagsList)
 			m.Get("/list", repo.GetTagList)
@@ -1781,7 +1801,7 @@ func registerRoutes(m *web.Route) {
 					m.Post("/remove", context.RepoMustNotBeArchived(), repo.RemoveCommitNotesPullRequest)
 				}, reqSignIn, reqRepoCodeWriter)
 			})
-			m.Post("/merge", context.RepoMustNotBeArchived(), web.Bind(forms.MergePullRequestForm{}), context.EnforceQuotaWeb(quota_model.LimitSubjectSizeGitAll, context.QuotaTargetRepo), repo.MergePullRequest)
+			m.Post("/merge", context.RepoMustNotBeArchived(), web.Bind(forms.MergePullRequestForm{}), context.EnforceQuotaWeb(quota_model.LimitSubjectSizeReposAll, context.QuotaTargetRepo), repo.MergePullRequest)
 			m.Post("/cancel_auto_merge", context.RepoMustNotBeArchived(), repo.CancelAutoMergePullRequest)
 			m.Post("/update", repo.UpdatePullRequest)
 			m.Post("/set_allow_maintainer_edit", web.Bind(forms.UpdateAllowEditsForm{}), repo.SetAllowEdits)

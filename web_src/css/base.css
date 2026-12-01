@@ -645,6 +645,8 @@ img.ui.avatar,
 
 .full.height {
   flex-grow: 1;
+  flex-shrink: 0;
+  min-height: 100vh;
   padding-bottom: 80px;
 }
 
@@ -1377,3 +1379,16 @@ table th[data-sortt-desc] .svg {
   gap: .25rem;
   min-width: 0;
 }
+
+/* fix X remove account too big */
+.switch-account-remove {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  padding: 0.25em 0.75em !important;
+}
+/* gab between bio and editor text */
+.gitlgbt-bio-editor {
+  margin-top: 0.5em;
+}
+

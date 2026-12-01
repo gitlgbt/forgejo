@@ -7,6 +7,7 @@
 		{{end}}
 	</h4>
 	<div class="ui attached segment">
+		{{template "shared/gitlgbt_auth_notice" (dict "Notice" (.SystemConfig.SignupNotice.Value ctx) "ID" "signup-notice")}}
 		<form class="ui form" action="{{.SignUpLink}}" method="post">
 			{{if or (not .LinkAccountMode) (and .LinkAccountMode .LinkAccountModeRegister)}}
 			{{template "base/alert" .}}
@@ -30,6 +31,10 @@
 				<div class="required field {{if .Err_Email}}error{{end}}">
 					<label for="email">{{ctx.Locale.Tr "email"}}</label>
 					<input id="email" name="email" type="email" value="{{.email}}" required>
+				</div>
+				<div class="required field {{if .Err_Email}}error{{end}}">
+					<label for="confirm_email">{{ctx.Locale.Tr "auth.confirm_email"}}</label>
+					<input id="confirm_email" name="confirm_email" type="email" value="{{.confirm_email}}" required>
 				</div>
 
 				{{if not .DisablePassword}}

@@ -58,6 +58,11 @@ var UI = struct {
 		MaxRows     int
 	} `ini:"ui.csv"`
 
+	Markless struct {
+		MaxFileSize int64
+		SafeMode    bool
+	} `init:"ui.markless"`
+
 	Admin struct {
 		UserPagingNum           int
 		RepoPagingNum           int
@@ -91,10 +96,10 @@ var UI = struct {
 	MaxDisplayFileSize:  8388608,
 	FontPreviewEnabled:  true,
 	FontPreviewPangram:  "The quick brown fox jumps over the lazy dog",
-	DefaultTheme:        `forgejo-auto`,
-	Themes:              []string{`forgejo-auto`, `forgejo-light`, `forgejo-dark`, `gitea-auto`, `gitea-light`, `gitea-dark`, `forgejo-auto-deuteranopia-protanopia`, `forgejo-light-deuteranopia-protanopia`, `forgejo-dark-deuteranopia-protanopia`, `forgejo-auto-tritanopia`, `forgejo-light-tritanopia`, `forgejo-dark-tritanopia`},
+	DefaultTheme:        `gitdotlgbt-auto`,
+	Themes:              []string{`gitdotlgbt-auto`, `gitdotlgbt-light`, `gitdotlgbt-dark`, `fryrvo-auto`, `fryrvo-light`, `fryrvo-dark`, `forgejo-auto`, `forgejo-light`, `forgejo-dark`, `gitea-auto`, `gitea-light`, `gitea-dark`},
 	Reactions:           []string{`+1`, `-1`, `laugh`, `hooray`, `confused`, `heart`, `rocket`, `eyes`},
-	CustomEmojis:        []string{`git`, `gitea`, `codeberg`, `gitlab`, `github`, `gogs`, `forgejo`},
+	CustomEmojis:        []string{`git`, `gitea`, `codeberg`, `gitlab`, `github`, `gogs`, `forgejo`, `gitlgbt`},
 	ExploreDefaultSort:  "recentupdate",
 
 	AmbiguousUnicodeDetection: true,
@@ -122,6 +127,13 @@ var UI = struct {
 	}{
 		MaxFileSize: 524288,
 		MaxRows:     2500,
+	},
+	Markless: struct {
+		MaxFileSize int64
+		SafeMode    bool
+	}{
+		MaxFileSize: 524288,
+		SafeMode:    true,
 	},
 	Admin: struct {
 		UserPagingNum           int
