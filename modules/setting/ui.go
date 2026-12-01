@@ -99,7 +99,7 @@ var UI = struct {
 	DefaultTheme:        `gitdotlgbt-auto`,
 	Themes:              []string{`gitdotlgbt-auto`, `gitdotlgbt-light`, `gitdotlgbt-dark`, `fryrvo-auto`, `fryrvo-light`, `fryrvo-dark`, `forgejo-auto`, `forgejo-light`, `forgejo-dark`, `gitea-auto`, `gitea-light`, `gitea-dark`},
 	Reactions:           []string{`+1`, `-1`, `laugh`, `hooray`, `confused`, `heart`, `rocket`, `eyes`},
-	CustomEmojis:        []string{`git`, `gitea`, `codeberg`, `gitlab`, `github`, `gogs`, `forgejo`},
+	CustomEmojis:        []string{`git`, `gitea`, `codeberg`, `gitlab`, `github`, `gogs`, `forgejo`, `gitlgbt`},
 	ExploreDefaultSort:  "recentupdate",
 
 	AmbiguousUnicodeDetection: true,
