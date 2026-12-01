@@ -50,22 +50,41 @@
   --color-primary-hover: var(--color-primary-light-1);
   --color-primary-active: var(--color-primary-light-2);
   --color-secondary: var(--steel-700);
-  --color-secondary-dark-1: var(--steel-550);
-  --color-secondary-dark-2: var(--steel-500);
-  --color-secondary-dark-3: var(--steel-450);
-  --color-secondary-dark-4: var(--steel-400);
-  --color-secondary-dark-5: var(--steel-350);
-  --color-secondary-dark-6: var(--steel-300);
-  --color-secondary-dark-7: var(--steel-250);
-  --color-secondary-dark-8: var(--steel-200);
-  --color-secondary-dark-9: var(--steel-150);
-  --color-secolor-console-border: #383c47;
+  --color-secondary-dark-1: var(--steel-650);
+  --color-secondary-dark-2: var(--steel-600);
+  --color-secondary-dark-3: var(--steel-550);
+  --color-secondary-dark-4: var(--steel-500);
+  --color-secondary-dark-5: var(--steel-450);
+  --color-secondary-dark-6: var(--steel-400);
+  --color-secondary-dark-7: var(--steel-350);
+  --color-secondary-dark-8: var(--steel-300);
+  --color-secondary-dark-9: var(--steel-250);
+  --color-secondary-dark-10: var(--steel-200);
+  --color-secondary-dark-11: var(--steel-150);
+  --color-secondary-dark-12: var(--steel-100);
+  --color-secondary-dark-13: #dfe1ea;
+  --color-secondary-light-1: var(--steel-750);
+  --color-secondary-light-2: var(--steel-800);
+  --color-secondary-light-3: var(--steel-850);
+  --color-secondary-light-4: var(--steel-900);
+  --color-secondary-alpha-10: #635b7619;
+  --color-secondary-alpha-20: #635b7633;
+  --color-secondary-alpha-30: #635b764b;
+  --color-secondary-alpha-40: #635b7666;
+  --color-secondary-alpha-50: #635b7680;
+  --color-secondary-alpha-60: #635b7699;
+  --color-secondary-alpha-70: #635b76b3;
+  --color-secondary-alpha-80: #635b76cc;
+  --color-secondary-alpha-90: #635b76e1;
+  --color-console-fg: var(--steel-100);
+  --color-console-fg-subtle: var(--steel-300);
+  --color-console-border: #383c47;
   --color-console-hover-bg: #ffffff16;
   --color-console-active-bg: #454a57;
   --color-console-menu-bg: #383c47;
   --color-console-menu-border: #5c6374;
   /* colors */
-  --color-red: #b91c1c;
+  --color-red: #b5214f;
   --color-orange: #ea580c;
   --color-yellow: #ca8a04;
   --color-olive: #91a313;
@@ -79,21 +98,21 @@
   --color-grey: var(--steel-500);
   --color-black: #111827;
   /* light variants */
-  --color-red-light: #dc2626;
+  --color-red-light: #d63a6a;
   --color-orange-light: #f97316;
   --color-yellow-light: #eab308;
-  --color-olive-light: #839311;
+  --color-olive-light: #abc016;
   --color-green-light: #16a34a;
   --color-teal-light: #14b8a6;
   --color-blue-light: #3b82f6;
   --color-violet-light: #8b5cf6;
   --color-purple-light: #a855f7;
   --color-pink-light: #ec4899;
-  --color-brown-light: #94674a;
+  --color-brown-light: #b08061;
   --color-grey-light: var(--steel-300);
   --color-black-light: #1f2937;
-  /* dark 1 variants produced via Sass scale-color(color, $lightness: -10%) */
-  --color-red-dark-1: #a71919;
+  /* dark 1 variants */
+  --color-red-dark-1: #9c1c43;
   --color-orange-dark-1: #d34f0b;
   --color-yellow-dark-1: #b67c04;
   --color-olive-dark-1: #839311;
@@ -105,19 +124,19 @@
   --color-pink-dark-1: #c7216b;
   --color-brown-dark-1: #94674a;
   --color-black-dark-1: #0f1623;
-  /* dark 2 variants produced via Sass scale-color(color, $lightness: -20%) */
-  --color-red-dark-2: #941616;
+  /* dark 2 variants */
+  --color-red-dark-2: #831737;
   --color-orange-dark-2: #bb460a;
-  --color-yellow-dark-2: #ca8a04;
-  --color-olive-dark-2: #91a313;
-  --color-green-dark-2: #15803d;
+  --color-yellow-dark-2: #a37a02;
+  --color-olive-dark-2: #74820f;
+  --color-green-dark-2: #0f6430;
   --color-teal-dark-2: #0a766d;
-  --color-blue-dark-2: #2563eb;
+  --color-blue-dark-2: #1245b8;
   --color-violet-dark-2: #5c14d8;
-  --color-purple-dark-2: #7c3aed;
+  --color-purple-dark-2: #7015c7;
   --color-pink-dark-2: #b11d5f;
-  --color-brown-dark-2: #a47252;
-  --color-black-dark-2: #111827;
+  --color-brown-dark-2: #835b42;
+  --color-black-dark-2: #0a0f18;
   /* ansi colors used for actions console and console files */
   --color-ansi-black: #1d2328;
   --color-ansi-red: #cc4848;
@@ -148,11 +167,11 @@
   --color-diff-moved-row-border: #a67a1d;
   --color-diff-added-row-border: #255c39;
   --color-diff-inactive: var(--steel-650);
-  --color-error-border: #783030;
-  --color-error-bg: #5f2525;
-  --color-error-bg-active: #783030;
-  --color-error-bg-hover: #783030;
-  --color-error-text: #fef2f2;
+  --color-error-border: #8a2a47;
+  --color-error-bg: #5a2035;
+  --color-error-bg-active: #7a2a45;
+  --color-error-bg-hover: #6a2540;
+  --color-error-text: #fde8ef;
   --color-success-border: #1f6e3c;
   --color-success-bg: #1d462c;
   --color-success-text: #aef0c2;
@@ -162,9 +181,9 @@
   --color-info-border: #3f6f94;
   --color-info-bg: #263449;
   --color-info-text: var(--steel-100);
-  --color-red-badge: #b91c1c;
-  --color-red-badge-bg: #b91c1c22;
-  --color-red-badge-hover-bg: #b91c1c44;
+  --color-red-badge: #d63a6a;
+  --color-red-badge-bg: #d63a6a22;
+  --color-red-badge-hover-bg: #d63a6a44;
   --color-green-badge: #4ade80;
   --color-green-badge-bg: #4ade8022;
   --color-green-badge-hover-bg: #4ade8044;
@@ -178,76 +197,82 @@
   /* Colors for thin elements: octicons, text, borders */
   --thin-lightness: 0.68;
   --regular-chroma: 0.19;
-  --color-thin-green: oklch(var(--thin-lightness) var(--regular-chroma) 145deg);
-  --color-thin-red: oklch(var(--thin-lightness) var(--regular-chroma) 27deg);
-  --color-thin-purple: oklch(var(--thin-lightness) var(--regular-chroma) 298deg);
-  --color-thin-orange: oklch(var(--thin-lightness) var(--regular-chroma) 41deg);
+  --hue-green: 145deg;
+  --hue-red: 8deg;
+  --hue-purple: 298deg;
+  --hue-violet: 293deg;
+  --hue-orange: 41deg;
+  --hue-blue: 245deg;
+  --color-thin-green: oklch(var(--thin-lightness) var(--regular-chroma) var(--hue-green));
+  --color-thin-red: oklch(var(--thin-lightness) var(--regular-chroma) var(--hue-red));
+  --color-thin-purple: oklch(var(--thin-lightness) var(--regular-chroma) var(--hue-purple));
+  --color-thin-orange: oklch(var(--thin-lightness) var(--regular-chroma) var(--hue-orange));
 
   /* Ditto but when additional highlight is needed, e.g. on user interaction */
   --thin-lightness-highlight: 0.75;
-  --color-thin-red-highlight: oklch(var(--thin-lightness-highlight) var(--regular-chroma) 27deg);
+  --color-thin-red-highlight: oklch(var(--thin-lightness-highlight) var(--regular-chroma) var(--hue-red));
 
   /* Background colors. WIP, currently only covers danger buttons */
   --bg-lightness: 0.26;
   --bg-chroma: 0.05;
-  --color-danger-bg: oklch(var(--bg-lightness) var(--bg-chroma) 27deg);
+  --color-danger-bg: oklch(var(--bg-lightness) var(--bg-chroma) var(--hue-red));
 
   /* target-based colors */
-  --color-body: var(--steel-800);
-  --color-box-header: var(--steel-700);
-  --color-box-body: var(--steel-750);
-  --color-box-body-highlight: var(--steel-650);
-  --color-text-dark: #fff;
+  --color-body: #211c2b;
+  --color-box-header: var(--steel-750);
+  --color-box-body: var(--steel-850);
+  --color-box-body-highlight: var(--steel-800);
+  --color-text-dark: #f8f8fb;
   --color-text: var(--steel-100);
   --color-text-light: var(--steel-150);
-  --color-text-light-1: var(--steel-150);
-  --color-text-light-2: var(--steel-200);
-  --color-text-light-3: var(--steel-200);
-  --color-footer: var(--steel-900);
+  --color-text-light-1: var(--steel-200);
+  --color-text-light-2: var(--steel-250);
+  --color-text-light-3: var(--steel-300);
+  --color-footer: var(--color-nav-bg);
   --color-timeline: var(--steel-650);
-  --color-input-text: var(--steel-100);
-  --color-input-background: var(--steel-800);
+  --color-input-text: var(--color-text-dark);
+  --color-input-background: var(--steel-900);
   --color-input-toggle-background: var(--steel-650);
   --color-input-border: var(--steel-600);
   --color-input-border-hover: var(--steel-500);
   --color-header-wrapper: var(--steel-850);
   --color-header-wrapper-transparent: #362e4400;
-  --color-light: #00000028;
+  --color-light: #00001728;
   --color-light-mimic-enabled: rgba(0, 0, 0, calc(40 / 255 * 222 / 255 / var(--opacity-disabled)));
   --color-light-border: #c4c6d924;
-  --color-hover: var(--steel-700);
+  --color-hover: #d6d8e319;
   --color-active: var(--steel-650);
-  --color-menu: var(--steel-700);
-  --color-card: var(--steel-700);
-  --fancy-card-bg: var(--steel-650);
+  --color-menu: var(--steel-800);
+  --color-card: var(--steel-800);
+  --fancy-card-bg: var(--steel-750);
   --fancy-card-border: var(--steel-600);
-  --color-markup-table-row: #ffffff06;
-  --color-markup-code-block: var(--steel-800);
-  --color-markup-code-inline: var(--steel-850);
+  --color-markup-table-row: #d6d8e30c;
+  --color-markup-code-block: #d6d8e312;
+  --color-markup-code-inline: #d6d8e21e;
   --color-button: var(--steel-800);
-  --color-code-bg: var(--steel-750);
-  --color-shadow: #00000060;
+  --color-code-bg: var(--steel-850);
+  --color-shadow: #00001760;
   --color-secondary-bg: var(--steel-700);
   --color-text-focus: #fff;
   --color-expand-button: #433a52;
   --color-placeholder-text: var(--color-text-light-3);
-  --color-editor-line-highlight: var(--steel-700);
+  --color-editor-line-highlight: var(--color-primary-light-7);
   --color-project-board-bg: var(--color-secondary-light-3);
+  --color-project-column-bg: var(--color-secondary-light-2);
   --color-project-board-dark-label: var(--color-text-light-3);
   --color-caret: var(--color-text);
-  /* should ideally be --color-text-dark, see #15651 */
-  --color-reaction-bg: #ffffff12;
+  --color-reaction-bg: #d6d8e312;
   --color-reaction-active-bg: var(--color-primary-alpha-30);
   --color-reaction-hover-bg: var(--color-primary-alpha-40);
   --color-tooltip-text: #ffffff;
-  --color-tooltip-bg: #000000f0;
+  --color-tooltip-bg: #000017f0;
   --color-nav-bg: var(--steel-900);
-  --color-nav-hover-bg: var(--steel-600);
-  --color-secondary-nav-bg: var(--steel-900);
-  --color-label-text: #fff;
-  --color-label-bg: var(--steel-600);
-  --color-label-hover-bg: var(--steel-550);
-  --color-label-active-bg: var(--steel-500);
+  --color-nav-hover-bg: var(--steel-700);
+  --color-secondary-nav-bg: #1d1926;
+  --color-label-text: var(--color-text);
+  --color-label-bg: #8a8fa64b;
+  --color-label-hover-bg: #8a8fa6a0;
+  --color-label-active-bg: #8a8fa6ff;
   --color-label-bg-alt: var(--steel-550);
   --color-accent: #d98fab;
   --color-small-accent: #6b3a4d;
@@ -421,4 +446,16 @@ svg.attention-caution {
 .frc-captcha.dark .frc-button:hover,
 .frc-button:hover {
   background: var(--color-hover) !important;
+}
+
+.activity-heatmap-container,
+#user-heatmap {
+  background: var(--color-box-body);
+}
+
+.ui.card > .extra,
+.ui.cards > .card > .extra,
+.ui.divider,
+.page-content.user.profile .ui.card hr {
+  border-color: var(--color-secondary) !important;
 }
