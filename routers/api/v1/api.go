@@ -1428,6 +1428,8 @@ func Routes() *web.Route {
 		}, tokenRequiresScopes(auth_model.AccessTokenScopeCategoryProject), setOwnerType(project_module.APIOwnerTypeRepository), repoAndOwnerAssignment("username", "reponame"), repoAccess(), checkTokenPublicOnly())
 
 		m.Group("/admin", func() {
+			m.Put("/users/{username}/badges/{slug}", admin.AwardUserBadge)
+			m.Delete("/users/{username}/badges/{slug}", admin.RevokeUserBadge)
 			m.Group("/cron", func() {
 				m.Get("", admin.ListCronTasks)
 				m.Post("/{task}", admin.PostCronTask)
