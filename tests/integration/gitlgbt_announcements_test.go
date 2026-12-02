@@ -27,20 +27,20 @@ func TestAdminAnnouncements(t *testing.T) {
 	t.Cleanup(func() { config.GetDynGetter().InvalidateCache() })
 	admin := loginUser(t, "user1")
 	ordinary := loginUser(t, "user2")
-	ordinary.MakeRequest(t, NewRequest(t, "GET", "/admin/announcements"), http.StatusForbidden)
-	ordinary.MakeRequest(t, NewRequestWithValues(t, "POST", "/admin/announcements", map[string]string{"message": "Unauthorized"}), http.StatusForbidden)
+	ordinary.MakeRequest(t, NewRequest(t, "GET", "/admin/gitlgbt/announcements"), http.StatusForbidden)
+	ordinary.MakeRequest(t, NewRequestWithValues(t, "POST", "/admin/gitlgbt/announcements", map[string]string{"message": "Unauthorized"}), http.StatusForbidden)
 
 	post := func(values map[string]string, status int) *httptest.ResponseRecorder {
-		page := admin.MakeRequest(t, NewRequest(t, "GET", "/admin/announcements"), http.StatusOK)
+		page := admin.MakeRequest(t, NewRequest(t, "GET", "/admin/gitlgbt/announcements"), http.StatusOK)
 		values["_csrf"] = NewHTMLParser(t, page.Body).GetInputValueByName("_csrf")
 		row, err := system_model.GetAnnouncementsSetting(t.Context())
 		require.NoError(t, err)
 		values["version"] = strconv.Itoa(row.Version)
-		return admin.MakeRequest(t, NewRequestWithValues(t, "POST", "/admin/announcements", values), status)
+		return admin.MakeRequest(t, NewRequestWithValues(t, "POST", "/admin/gitlgbt/announcements", values), status)
 	}
 	values := map[string]string{"enabled": "on", "message": "New build runners are available. [Read the changelog](https://example.com/news)"}
 	post(values, http.StatusSeeOther)
-	preview := admin.MakeRequest(t, NewRequestWithValues(t, "POST", "/admin/announcements/preview", map[string]string{
+	preview := admin.MakeRequest(t, NewRequestWithValues(t, "POST", "/admin/gitlgbt/announcements/preview", map[string]string{
 		"mode": "gfm", "context": setting.AppSubURL + "/",
 		"text": "**New release**\n\n- Faster builds\n\n[Unsafe](javascript:alert(1))<script>alert(1)</script>",
 	}), http.StatusOK)
@@ -48,11 +48,11 @@ func TestAdminAnnouncements(t *testing.T) {
 	assert.Contains(t, preview.Body.String(), "<li>Faster builds</li>")
 	assert.NotContains(t, preview.Body.String(), "javascript:")
 	assert.NotContains(t, preview.Body.String(), "<script>")
-	ordinary.MakeRequest(t, NewRequestWithValues(t, "POST", "/admin/announcements/preview", map[string]string{"text": "test", "mode": "gfm"}), http.StatusForbidden)
+	ordinary.MakeRequest(t, NewRequestWithValues(t, "POST", "/admin/gitlgbt/announcements/preview", map[string]string{"text": "test", "mode": "gfm"}), http.StatusForbidden)
 	first := setting.Config().Announcement.Value(t.Context())[0]
 	assert.NotEmpty(t, first.ID)
 	assert.Equal(t, values["message"], first.Message)
-	page := admin.MakeRequest(t, NewRequest(t, "GET", "/admin/announcements"), http.StatusOK)
+	page := admin.MakeRequest(t, NewRequest(t, "GET", "/admin/gitlgbt/announcements"), http.StatusOK)
 	assert.NotContains(t, page.Body.String(), `name="link_url"`)
 	assert.NotContains(t, page.Body.String(), `name="link_text"`)
 	values["id"] = first.ID
@@ -65,7 +65,7 @@ func TestAdminAnnouncements(t *testing.T) {
 	invalid := post(values, http.StatusUnprocessableEntity)
 	assert.Contains(t, invalid.Body.String(), "Enter a message of up to 500 characters")
 	assert.Contains(t, invalid.Body.String(), `class="field error"`)
-	nextPage := admin.MakeRequest(t, NewRequest(t, "GET", "/admin/announcements"), http.StatusOK)
+	nextPage := admin.MakeRequest(t, NewRequest(t, "GET", "/admin/gitlgbt/announcements"), http.StatusOK)
 	assert.NotContains(t, nextPage.Body.String(), "Enter a message of up to 500 characters")
 	values["starts_at"] = "2030-01-01T00:00"
 	values["ends_at"] = "2029-01-01T00:00"
@@ -85,7 +85,7 @@ func TestAdminAnnouncements(t *testing.T) {
 	require.NoError(t, err)
 	require.ErrorIs(t, system_model.SaveAnnouncementsSetting(t.Context(), row.Version-1, "[]"), system_model.ErrSettingChanged)
 	// Stale forms cannot overwrite more recent changes.
-	conflict := admin.MakeRequest(t, NewRequestWithValues(t, "POST", "/admin/announcements", second), http.StatusConflict)
+	conflict := admin.MakeRequest(t, NewRequestWithValues(t, "POST", "/admin/gitlgbt/announcements", second), http.StatusConflict)
 	assert.Contains(t, conflict.Body.String(), "Another administrator changed the announcements")
 	post(map[string]string{"id": first.ID, "action": "delete"}, http.StatusSeeOther)
 	public = MakeRequest(t, NewRequest(t, "GET", "/"), http.StatusOK)
@@ -100,7 +100,7 @@ func TestAdminAnnouncements(t *testing.T) {
 	items := setting.Config().Announcement.Value(t.Context())
 	assert.Equal(t, strings.ReplaceAll(message, "\r\n", "\n"), items[len(items)-1].Message)
 	post(map[string]string{"enabled": "on", "message": "[status](status)"}, http.StatusSeeOther)
-	preview = admin.MakeRequest(t, NewRequestWithValues(t, "POST", "/admin/announcements/preview", map[string]string{"mode": "gfm", "context": setting.AppSubURL + "/", "text": "[status](status)"}), http.StatusOK)
+	preview = admin.MakeRequest(t, NewRequestWithValues(t, "POST", "/admin/gitlgbt/announcements/preview", map[string]string{"mode": "gfm", "context": setting.AppSubURL + "/", "text": "[status](status)"}), http.StatusOK)
 	assert.Contains(t, preview.Body.String(), `href="`+setting.AppSubURL+`/status"`)
 	public = MakeRequest(t, NewRequest(t, "GET", "/explore/repos"), http.StatusOK)
 	assert.Contains(t, public.Body.String(), `href="`+setting.AppSubURL+`/status"`)

@@ -9,7 +9,7 @@
 				<label>{{ctx.Locale.Tr "auth_notice.message"}}</label>
 				{{template "shared/combomarkdowneditor" (dict
 					"ContainerClasses" "gitlgbt-announcement-editor"
-					"MarkdownPreviewUrl" (print AppSubUrl "/admin/announcements/preview")
+					"MarkdownPreviewUrl" (print AppSubUrl "/admin/gitlgbt/announcements/preview")
 					"MarkdownPreviewContext" (print AppSubUrl "/")
 					"TextareaName" "message"
 					"TextareaContent" .NoticeMessage
