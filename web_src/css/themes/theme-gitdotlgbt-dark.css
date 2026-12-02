@@ -239,10 +239,10 @@
   --color-header-wrapper-transparent: #362e4400;
   --color-light: #00001728;
   --color-light-mimic-enabled: rgba(0, 0, 0, calc(40 / 255 * 222 / 255 / var(--opacity-disabled)));
-  --color-light-border: #c4c6d924;
+  --color-light-border: #c4c6d912;
   --color-hover: #d6d8e319;
   --color-active: var(--steel-650);
-  --color-menu: var(--steel-800);
+  --color-menu: var(--steel-700);
   --color-card: var(--steel-800);
   --fancy-card-bg: var(--steel-750);
   --fancy-card-border: var(--steel-600);
