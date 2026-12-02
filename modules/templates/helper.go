@@ -212,6 +212,7 @@ func NewFuncMap() template.FuncMap {
 
 		"RenderMarkdownToHtml": RenderMarkdownToHtml,
 		"RenderAnnouncement":   RenderAnnouncement,
+		"GitlgbtUserBadges":    GitlgbtUserBadges,
 		"RenderLabel":          RenderLabel,
 		"RenderLabels":         RenderLabels,
 		"RenderUser":           RenderUser,

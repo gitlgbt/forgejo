@@ -1,0 +1,19 @@
+{{$badges := GitlgbtUserBadges ctx .Org}}
+{{if $badges}}
+<div class="ui top attached header">
+	<strong>{{ctx.Locale.Tr "user.achievement"}}</strong>
+</div>
+<div class="ui bottom attached segment tw-mb-4">
+	<div class="user-badges">
+	{{range $badges}}
+		<span class="user-badge-item">
+			{{if .ImageURL}}
+			<img loading="lazy" width="64" height="64" src="{{.ImageURL}}" alt="{{.Description}}" data-tooltip-content="{{.Description}}">
+			{{else}}
+			<span class="ui label user-badge-chip" data-tooltip-content="{{if .Description}}{{.Description}}{{else}}{{.Slug}}{{end}}">{{.Slug}}</span>
+			{{end}}
+		</span>
+	{{end}}
+	</div>
+</div>
+{{end}}
