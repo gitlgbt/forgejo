@@ -252,3 +252,13 @@
   accent-color: var(--color-accent);
   color-scheme: light;
 }
+
+/* untill upsteam fix issue will keep this for now */
+.branch-tag-divider,
+.branch-tag-item.active {
+  border-color: var(--color-menu) !important;
+}
+
+.branch-tag-item.active {
+  font-weight: 600;
+}

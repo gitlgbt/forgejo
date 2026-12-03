@@ -218,7 +218,7 @@
   --color-danger-bg: oklch(var(--bg-lightness) var(--bg-chroma) var(--hue-red));
 
   /* target-based colors */
-  --color-body: #211c2b;
+  --color-body: #171926;
   --color-box-header: var(--steel-750);
   --color-box-body: var(--steel-850);
   --color-box-body-highlight: var(--steel-800);
@@ -239,10 +239,10 @@
   --color-header-wrapper-transparent: #362e4400;
   --color-light: #00001728;
   --color-light-mimic-enabled: rgba(0, 0, 0, calc(40 / 255 * 222 / 255 / var(--opacity-disabled)));
-  --color-light-border: #c4c6d912;
+  --color-light-border: #c4c6d924;
   --color-hover: #d6d8e319;
   --color-active: var(--steel-650);
-  --color-menu: var(--steel-700);
+  --color-menu: var(--steel-800);
   --color-card: var(--steel-800);
   --fancy-card-bg: var(--steel-750);
   --fancy-card-border: var(--steel-600);
@@ -252,7 +252,7 @@
   --color-button: var(--steel-800);
   --color-code-bg: var(--steel-850);
   --color-shadow: #00001760;
-  --color-secondary-bg: var(--steel-700);
+  --color-secondary-bg: #2d2b3e;
   --color-text-focus: #fff;
   --color-expand-button: #433a52;
   --color-placeholder-text: var(--color-text-light-3);
@@ -268,7 +268,7 @@
   --color-tooltip-bg: #000017f0;
   --color-nav-bg: var(--steel-900);
   --color-nav-hover-bg: var(--steel-700);
-  --color-secondary-nav-bg: #1d1926;
+  --color-secondary-nav-bg: #191825;
   --color-label-text: var(--color-text);
   --color-label-bg: #8a8fa64b;
   --color-label-hover-bg: #8a8fa6a0;
@@ -458,4 +458,14 @@ svg.attention-caution {
 .ui.divider,
 .page-content.user.profile .ui.card hr {
   border-color: var(--color-secondary) !important;
+}
+
+/* untill upsteam fix issue will keep this for now */
+.branch-tag-divider,
+.branch-tag-item.active {
+  border-color: var(--color-menu) !important;
+}
+
+.branch-tag-item.active {
+  font-weight: 600;
 }

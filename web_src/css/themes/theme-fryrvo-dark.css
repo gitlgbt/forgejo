@@ -276,3 +276,13 @@
 .emoji[aria-label="musical notes"] {
   filter: invert(100%) hue-rotate(180deg);
 }
+
+/* untill upsteam fix issue will keep this for now */
+.branch-tag-divider,
+.branch-tag-item.active {
+  border-color: var(--color-menu) !important;
+}
+
+.branch-tag-item.active {
+  font-weight: 600;
+}
