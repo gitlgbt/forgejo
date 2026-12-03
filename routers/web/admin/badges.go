@@ -79,14 +79,14 @@ func NewBadgePost(ctx *context.Context) {
 	log.Trace("Badge created by admin (%s): %s", ctx.Doer.Name, b.Slug)
 
 	ctx.Flash.Success(ctx.Tr("admin.badges.new_success", b.Slug))
-	ctx.JSONRedirect(setting.AppSubURL + "/admin/badges/slug/" + url.PathEscape(b.Slug))
+	ctx.JSONRedirect(setting.AppSubURL + "/admin/gitlgbt/badges/slug/" + url.PathEscape(b.Slug))
 }
 
 func prepareBadgeInfo(ctx *context.Context) *user_model.Badge {
 	b, err := user_model.GetBadge(ctx, ctx.Params(":badge_slug"))
 	if err != nil {
 		if errors.Is(err, util.ErrNotExist) {
-			ctx.Redirect(setting.AppSubURL + "/admin/badges")
+			ctx.Redirect(setting.AppSubURL + "/admin/gitlgbt/badges")
 		} else {
 			ctx.ServerError("GetBadge", err)
 		}
@@ -165,7 +165,7 @@ func EditBadgePost(ctx *context.Context) {
 	log.Trace("Badge updated by admin (%s): %s", ctx.Doer.Name, b.Slug)
 
 	ctx.Flash.Success(ctx.Tr("admin.badges.update_success"))
-	ctx.JSONRedirect(setting.AppSubURL + "/admin/badges/slug/" + url.PathEscape(ctx.Params(":badge_slug")))
+	ctx.JSONRedirect(setting.AppSubURL + "/admin/gitlgbt/badges/slug/" + url.PathEscape(ctx.Params(":badge_slug")))
 }
 
 // DeleteBadge response for deleting a badge
@@ -184,7 +184,7 @@ func DeleteBadge(ctx *context.Context) {
 	log.Trace("Badge deleted by admin (%s): %s", ctx.Doer.Name, b.Slug)
 
 	ctx.Flash.Success(ctx.Tr("admin.badges.deletion_success"))
-	ctx.Redirect(setting.AppSubURL + "/admin/badges")
+	ctx.Redirect(setting.AppSubURL + "/admin/gitlgbt/badges")
 }
 
 func BadgeUsers(ctx *context.Context) {
@@ -248,7 +248,7 @@ func BadgeUsersPost(ctx *context.Context) {
 
 // DeleteBadgeUser delete a badge from a user
 func DeleteBadgeUser(ctx *context.Context) {
-	badgeUsersURL := setting.AppSubURL + "/admin/badges/slug/" + url.PathEscape(ctx.Params(":badge_slug")) + "/users"
+	badgeUsersURL := setting.AppSubURL + "/admin/gitlgbt/badges/slug/" + url.PathEscape(ctx.Params(":badge_slug")) + "/users"
 
 	user, err := user_model.GetUserByID(ctx, ctx.FormInt64("id"))
 	if err != nil {

@@ -960,7 +960,7 @@ func registerRoutes(m *web.Route) {
 			m.Post("/{userid}/avatar/delete", admin.DeleteAvatar)
 		})
 
-		m.Group("/badges", func() {
+		m.Group("/gitlgbt/badges", func() {
 			m.Get("", admin.Badges)
 			m.Combo("/new").Get(admin.NewBadge).Post(web.Bind(forms.AdminCreateBadgeForm{}), admin.NewBadgePost)
 			m.Get("/slug/{badge_slug}", admin.ViewBadge)
@@ -1031,10 +1031,10 @@ func registerRoutes(m *web.Route) {
 			})
 		}, oauth2Enabled)
 
-		m.Post("/announcements/preview", web.Bind(structs.MarkupOption{}), misc.Markup)
-		m.Combo("/announcements").Get(admin.Announcements).Post(web.Bind(forms.AdminAnnouncementForm{}), admin.AnnouncementsPost)
-		m.Combo("/announcements/signup").Get(admin.SignupNotice).Post(web.Bind(forms.AdminAuthNoticeForm{}), admin.SignupNoticePost)
-		m.Combo("/announcements/signin").Get(admin.SigninNotice).Post(web.Bind(forms.AdminAuthNoticeForm{}), admin.SigninNoticePost)
+		m.Post("/gitlgbt/announcements/preview", web.Bind(structs.MarkupOption{}), misc.Markup)
+		m.Combo("/gitlgbt/announcements").Get(admin.Announcements).Post(web.Bind(forms.AdminAnnouncementForm{}), admin.AnnouncementsPost)
+		m.Combo("/gitlgbt/announcements/signup").Get(admin.SignupNotice).Post(web.Bind(forms.AdminAuthNoticeForm{}), admin.SignupNoticePost)
+		m.Combo("/gitlgbt/announcements/signin").Get(admin.SigninNotice).Post(web.Bind(forms.AdminAuthNoticeForm{}), admin.SigninNoticePost)
 
 		m.Group("/actions", func() {
 			m.Get("", admin.RedirectToDefaultSetting)
@@ -1630,7 +1630,7 @@ func registerRoutes(m *web.Route) {
 		}
 
 		if setting.Badges.Enabled {
-			m.Group("/badges", func() {
+			m.Group("/gitlgbt/badges", func() {
 				m.Get("/workflows/{workflow_name}/badge.svg", badges.GetWorkflowBadge)
 				m.Group("/issues", func() {
 					m.Get(".svg", badges.GetTotalIssuesBadge)

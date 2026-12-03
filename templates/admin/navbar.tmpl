@@ -4,20 +4,12 @@
 		<a class="{{if .PageIsAdminDashboard}}active {{end}}item" href="{{AppSubUrl}}/admin">
 			{{ctx.Locale.Tr "admin.dashboard"}}
 		</a>
-		<details class="item toggleable-item" {{if or .PageIsAdminAnnouncements .PageIsAdminSignupNotice .PageIsAdminSigninNotice}}open{{end}}>
-			<summary>{{ctx.Locale.Tr "admin.announcements"}}</summary>
-			<div class="menu">
-				<a class="{{if .PageIsAdminAnnouncements}}active {{end}}item" href="{{AppSubUrl}}/admin/announcements">{{ctx.Locale.Tr "auth_notice.tab_banner"}}</a>
-				<a class="{{if .PageIsAdminSignupNotice}}active {{end}}item" href="{{AppSubUrl}}/admin/announcements/signup">{{ctx.Locale.Tr "auth_notice.tab_signup"}}</a>
-				<a class="{{if .PageIsAdminSigninNotice}}active {{end}}item" href="{{AppSubUrl}}/admin/announcements/signin">{{ctx.Locale.Tr "auth_notice.tab_signin"}}</a>
-			</div>
-		</details>
 		{{if .DatabaseType.IsMySQL}}
 		<a class="{{if .PageIsAdminSelfCheck}}active {{end}}item" href="{{AppSubUrl}}/admin/self_check">
 			{{ctx.Locale.Tr "admin.self_check"}}
 		</a>
 		{{end}}
-		<details class="item toggleable-item" {{if or .PageIsAdminUsers .PageIsAdminBadges .PageIsAdminEmails .PageIsAdminOrganizations .PageIsAdminAuthentications}}open{{end}}>
+		<details class="item toggleable-item" {{if or .PageIsAdminUsers .PageIsAdminEmails .PageIsAdminOrganizations .PageIsAdminAuthentications}}open{{end}}>
 			<summary>{{ctx.Locale.Tr "admin.identity_access"}}</summary>
 			<div class="menu">
 				<a class="{{if .PageIsAdminAuthentications}}active {{end}}item" href="{{AppSubUrl}}/admin/auths">
@@ -28,9 +20,6 @@
 				</a>
 				<a class="{{if .PageIsAdminUsers}}active {{end}}item" href="{{AppSubUrl}}/admin/users">
 					{{ctx.Locale.Tr "admin.users"}}
-				</a>
-				<a class="{{if .PageIsAdminBadges}}active {{end}}item" href="{{AppSubUrl}}/admin/badges">
-					{{ctx.Locale.Tr "admin.badges"}}
 				</a>
 				<a class="{{if .PageIsAdminEmails}}active {{end}}item" href="{{AppSubUrl}}/admin/emails">
 					{{ctx.Locale.Tr "admin.emails"}}
@@ -140,5 +129,19 @@
 			{{ctx.Locale.Tr "admin.moderation.moderation_reports"}}
 		</a>
 		{{end}}
+	</div>
+	<div class="ui fluid vertical menu gitlgbt-settings-menu tw-mt-4">
+		<div class="header item">{{ctx.Locale.Tr "admin.gitlgbt_settings"}}</div>
+		<a class="{{if .PageIsAdminBadges}}active {{end}}item" href="{{AppSubUrl}}/admin/gitlgbt/badges">
+			{{ctx.Locale.Tr "admin.badges"}}
+		</a>
+		<details class="item toggleable-item" {{if or .PageIsAdminAnnouncements .PageIsAdminSignupNotice .PageIsAdminSigninNotice}}open{{end}}>
+			<summary>{{ctx.Locale.Tr "admin.announcements"}}</summary>
+			<div class="menu">
+				<a class="{{if .PageIsAdminAnnouncements}}active {{end}}item" href="{{AppSubUrl}}/admin/gitlgbt/announcements">{{ctx.Locale.Tr "auth_notice.tab_banner"}}</a>
+				<a class="{{if .PageIsAdminSignupNotice}}active {{end}}item" href="{{AppSubUrl}}/admin/gitlgbt/announcements/signup">{{ctx.Locale.Tr "auth_notice.tab_signup"}}</a>
+				<a class="{{if .PageIsAdminSigninNotice}}active {{end}}item" href="{{AppSubUrl}}/admin/gitlgbt/announcements/signin">{{ctx.Locale.Tr "auth_notice.tab_signin"}}</a>
+			</div>
+		</details>
 	</div>
 </div>

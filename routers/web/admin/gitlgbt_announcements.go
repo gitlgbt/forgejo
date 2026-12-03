@@ -136,7 +136,7 @@ func AnnouncementsPost(ctx *context.Context) {
 	err = system_model.SaveAnnouncementsSetting(ctx, version, string(value))
 	if errors.Is(err, system_model.ErrSettingChanged) {
 		ctx.Flash.Error(ctx.Tr("admin.announcements.conflict"))
-		ctx.Redirect(setting.AppSubURL + "/admin/announcements")
+		ctx.Redirect(setting.AppSubURL + "/admin/gitlgbt/announcements")
 		return
 	}
 	if err != nil {
@@ -145,5 +145,5 @@ func AnnouncementsPost(ctx *context.Context) {
 	}
 	config.GetDynGetter().InvalidateCache()
 	ctx.Flash.Success(ctx.Tr("admin.announcements.saved"))
-	ctx.Redirect(setting.AppSubURL + "/admin/announcements")
+	ctx.Redirect(setting.AppSubURL + "/admin/gitlgbt/announcements")
 }
