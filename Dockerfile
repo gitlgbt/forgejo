@@ -65,8 +65,8 @@ LABEL maintainer="mail@git.lgbt" \
       org.opencontainers.image.version="${RELEASE_VERSION}" \
       org.opencontainers.image.vendor="gitlgbt" \
       org.opencontainers.image.licenses="GPL-3.0-or-later" \
-      org.opencontainers.image.title="Forgejo. Beyond coding. We forge." \
-      org.opencontainers.image.description="Forgejo is a self-hosted lightweight software forge. Easy to install and low maintenance, it just does the job."
+      org.opencontainers.image.title="gitlgbt forgejo" \
+      org.opencontainers.image.description="gitlgbt/forgejo is a customized version of Forgejo made for git.lgbt"
 
 EXPOSE 22 3000
 
