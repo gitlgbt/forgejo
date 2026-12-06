@@ -21,11 +21,11 @@ import (
 )
 
 const (
-	tplBadges     base.TplName = "admin/badge/list"
-	tplBadgeNew   base.TplName = "admin/badge/new"
-	tplBadgeView  base.TplName = "admin/badge/view"
-	tplBadgeEdit  base.TplName = "admin/badge/edit"
-	tplBadgeUsers base.TplName = "admin/badge/users"
+	tplBadges     base.TplName = "admin/gitlgbt_badge/list"
+	tplBadgeNew   base.TplName = "admin/gitlgbt_badge/new"
+	tplBadgeView  base.TplName = "admin/gitlgbt_badge/view"
+	tplBadgeEdit  base.TplName = "admin/gitlgbt_badge/edit"
+	tplBadgeUsers base.TplName = "admin/gitlgbt_badge/users"
 )
 
 // BadgeSearchDefaultAdminSort is the default sort type for admin view
