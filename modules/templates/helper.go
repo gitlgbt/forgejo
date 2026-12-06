@@ -224,6 +224,7 @@ func NewFuncMap() template.FuncMap {
 		"IsMultilineCommitMessage": IsMultilineCommitMessage,
 		"CommentMustAsDiff":        gitdiff.CommentMustAsDiff,
 		"SuggestionDiffs":          gitdiff.SuggestionDiffs,
+		"pageslgbt":                pageslgbt,
 		"MirrorRemoteAddress":      mirrorRemoteAddress,
 
 		"FilenameIsImage": FilenameIsImage,

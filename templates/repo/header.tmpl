@@ -53,6 +53,11 @@
 							</div>
 						</form>
 					{{end}}
+					{{with pageslgbt $.Context .}}
+						<a class="ui compact small basic button" href="{{.}}" target="_blank" rel="noopener" data-tooltip-content="{{ctx.Locale.Tr "gitlgbt.pages_view"}}">
+							{{svg "octicon-link-external" 16}} {{ctx.Locale.Tr "gitlgbt.pages_visit"}}
+						</a>
+					{{end}}
 					{{if $.EnableFeed}}
 					{{/* An extra div-element is not necessary here, as this button does not secretly contain two buttons. */}}
 					<a class="ui compact small basic button" href="{{$.RepoLink}}.rss" data-tooltip-content="{{ctx.Locale.Tr "rss_feed"}}">
