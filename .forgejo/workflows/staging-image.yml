@@ -1,0 +1,31 @@
+# Copyright 2026 The Gitlgbt Authors
+# Copyright 2026 Fryrvo
+# SPDX-License-Identifier: MIT
+
+name: staging-image
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install docker CLI
+        run: apt-get update && apt-get install -y --no-install-recommends docker.io
+
+      - name: Log in to ghcr.io
+        run: echo "${{ secrets.GHCR_TOKEN }}" | docker login ghcr.io -u "${{ secrets.GHCR_USER }}" --password-stdin
+
+      - name: Build
+        run: docker build -t ghcr.io/gitlgbt/forgejo:latest .
+
+      - name: Push
+        run: docker push ghcr.io/gitlgbt/forgejo:latest
+
+# for build images in staging server
