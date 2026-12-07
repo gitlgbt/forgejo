@@ -23,7 +23,7 @@ jobs:
         run: echo "${{ secrets.GHCR_TOKEN }}" | docker login ghcr.io -u "${{ secrets.GHCR_USER }}" --password-stdin
 
       - name: Build
-        run: docker build -t ghcr.io/gitlgbt/forgejo:latest .
+        run: docker build --build-arg RELEASE_VERSION=latest -t ghcr.io/gitlgbt/forgejo:latest .
 
       - name: Push
         run: docker push ghcr.io/gitlgbt/forgejo:latest
