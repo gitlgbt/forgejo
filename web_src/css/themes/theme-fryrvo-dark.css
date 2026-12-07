@@ -150,9 +150,9 @@
   --color-error-bg-active: #744;
   --color-error-bg-hover: #633;
   --color-error-text: #f9cbcb;
-  --color-success-border: #458a57;
-  --color-success-bg: #284034;
-  --color-success-text: #6cc664;
+  --color-success-border: var(--color-primary-light-3);
+  --color-success-bg: #1b3a52;
+  --color-success-text: var(--color-primary);
   --color-warning-border: #bb9d00;
   --color-warning-bg: #3a3a30;
   --color-warning-text: #fbbd08;
@@ -162,9 +162,9 @@
   --color-red-badge: #db2828;
   --color-red-badge-bg: #db28281a;
   --color-red-badge-hover-bg: #db28284d;
-  --color-green-badge: #21ba45;
-  --color-green-badge-bg: #21ba451a;
-  --color-green-badge-hover-bg: #21ba454d;
+  --color-green-badge: var(--color-primary);
+  --color-green-badge-bg: var(--color-primary-alpha-10);
+  --color-green-badge-hover-bg: var(--color-primary-alpha-30);
   --color-yellow-badge: #fbbd08;
   --color-yellow-badge-bg: #fbbd081a;
   --color-yellow-badge-hover-bg: #fbbd084d;
@@ -238,8 +238,8 @@
   --color-highlight-fg: #87651e;
   --color-highlight-bg: #352c1c;
   --color-overlay-backdrop: #080808c0;
-  --color-selection-bg: var(--color-primary-light-1);
-  --color-selection-fg: var(--color-white);
+  --color-selection-bg: #69acdd4d;
+  --color-selection-fg: var(--color-text-dark);
   /* pattern colors for image diff */
   --checkerboard-color-1: #313131;
   --checkerboard-color-2: #212121;

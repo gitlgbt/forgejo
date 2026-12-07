@@ -22,31 +22,31 @@
   --steel-150: #c6c9d7;
   --steel-100: #d6d8e3;
   --is-dark-theme: true;
-  --color-primary: #7ab8e0;
+  --color-primary: #cba6f7;
   --color-primary-contrast: #000;
-  --color-primary-dark-1: #96c6e8;
-  --color-primary-dark-2: #9fcbea;
-  --color-primary-dark-3: #b9d9f0;
-  --color-primary-dark-4: #bfdcf1;
-  --color-primary-dark-5: #d2e7f5;
-  --color-primary-dark-6: #d8eaf6;
-  --color-primary-dark-7: #ecf5fb;
-  --color-primary-light-1: #5a9ac4;
-  --color-primary-light-2: #4a8ab5;
-  --color-primary-light-3: #3b7aa5;
-  --color-primary-light-4: #2f6285;
-  --color-primary-light-5: #33688d;
-  --color-primary-light-6: #264e6b;
-  --color-primary-light-7: #1d3d54;
-  --color-primary-alpha-10: #3f8fc419;
-  --color-primary-alpha-20: #3f8fc433;
-  --color-primary-alpha-30: #3f8fc44b;
-  --color-primary-alpha-40: #3f8fc466;
-  --color-primary-alpha-50: #3f8fc480;
-  --color-primary-alpha-60: #3f8fc499;
-  --color-primary-alpha-70: #3f8fc4b3;
-  --color-primary-alpha-80: #3f8fc4cc;
-  --color-primary-alpha-90: #3f8fc4e1;
+  --color-primary-dark-1: #d3b4f8;
+  --color-primary-dark-2: #d6b9f9;
+  --color-primary-dark-3: #e0cbfa;
+  --color-primary-dark-4: #e3d0fb;
+  --color-primary-dark-5: #ecdffc;
+  --color-primary-dark-6: #efe4fd;
+  --color-primary-dark-7: #f7f1fe;
+  --color-primary-light-1: #b88cf0;
+  --color-primary-light-2: #a97ae6;
+  --color-primary-light-3: #9a69d9;
+  --color-primary-light-4: #7a50ae;
+  --color-primary-light-5: #8256b5;
+  --color-primary-light-6: #5f3f88;
+  --color-primary-light-7: #3a2b57;
+  --color-primary-alpha-10: #cba6f719;
+  --color-primary-alpha-20: #cba6f733;
+  --color-primary-alpha-30: #cba6f74b;
+  --color-primary-alpha-40: #cba6f766;
+  --color-primary-alpha-50: #cba6f780;
+  --color-primary-alpha-60: #cba6f799;
+  --color-primary-alpha-70: #cba6f7b3;
+  --color-primary-alpha-80: #cba6f7cc;
+  --color-primary-alpha-90: #cba6f7e1;
   --color-primary-hover: var(--color-primary-light-1);
   --color-primary-active: var(--color-primary-light-2);
   --color-secondary: var(--steel-700);
@@ -172,9 +172,9 @@
   --color-error-bg-active: #7a2a45;
   --color-error-bg-hover: #6a2540;
   --color-error-text: #fde8ef;
-  --color-success-border: #1f6e3c;
-  --color-success-bg: #1d462c;
-  --color-success-text: #aef0c2;
+  --color-success-border: #b66de4;
+  --color-success-bg: #36214a;
+  --color-success-text: #e0bff5;
   --color-warning-border: #a67a1d;
   --color-warning-bg: #644821;
   --color-warning-text: #fff388;
@@ -184,9 +184,9 @@
   --color-red-badge: #d63a6a;
   --color-red-badge-bg: #d63a6a22;
   --color-red-badge-hover-bg: #d63a6a44;
-  --color-green-badge: #4ade80;
-  --color-green-badge-bg: #4ade8022;
-  --color-green-badge-hover-bg: #4ade8044;
+  --color-green-badge: #b66de4;
+  --color-green-badge-bg: #b66de422;
+  --color-green-badge-hover-bg: #b66de444;
   --color-yellow-badge: #ca8a04;
   --color-yellow-badge-bg: #ca8a0422;
   --color-yellow-badge-hover-bg: #ca8a0444;
@@ -279,8 +279,8 @@
   --color-highlight-fg: var(--color-primary-light-4);
   --color-highlight-bg: var(--color-primary-alpha-20);
   --color-overlay-backdrop: #080808c0;
-  --color-selection-bg: #f2c1d1;
-  --color-selection-fg: var(--color-pure-black);
+  --color-selection-bg: #cba6f74d;
+  --color-selection-fg: var(--color-text-dark);
   /* pattern colors for image diff */
   --checkerboard-color-1: #474747;
   --checkerboard-color-2: #313131;
@@ -337,7 +337,8 @@ i.grey.icon.icon.icon.icon {
 .ui.red.label.notification_count,
 .ui.primary.label,
 .ui.primary.labels .label {
-  background-color: var(--color-primary-light-3) !important;
+  background-color: var(--color-primary) !important;
+  color: var(--color-primary-contrast) !important;
 }
 
 .ui.labeled.icon.buttons>.button>.icon,
