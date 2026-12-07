@@ -1,14 +1,152 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 212">
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<!--
+  Key frame / Animation Modified from the Forgejo logo (https://forgejo.org/)
+  Original Copyright (c) 2022 Caesar Schinas
+  Modifications Copyright (c) 2026 The gitlgbt authors
+  Modifications Copyright (c) 2026 Cathrinth <cath@fryrvo.com>
+
+  Licensed under the Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+  https://creativecommons.org/licenses/by-sa/4.0/
+-->
+
+<svg
+   width="162.01799mm"
+   height="162.01801mm"
+   viewBox="0 0 162.01799 162.018"
+   version="1.1"
+   id="svg1"
+   xml:space="preserve"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+     id="defs1">
+
   <style>
-    @keyframes draw-orange{0%{stroke-dashoffset:200}25%{stroke-dashoffset:200}50%{stroke-dashoffset:0}to{stroke-dashoffset:0}}@keyframes draw-red{0%{stroke-dashoffset:130}25%{stroke-dashoffset:0}50%,to{stroke-dashoffset:0}}@keyframes red-circle{0%{opacity:0}20%{opacity:0;stroke-width:0}25%{opacity:1;stroke-width:15}to{opacity:1}}@keyframes orange-circle{0%{opacity:0}45%{opacity:0;stroke-width:0}50%{opacity:1;stroke-width:15}to{opacity:1}}@keyframes fade{0%,90%{opacity:1}to{opacity:0}}circle,path{fill:none;stroke:#000;stroke-width:15}path{stroke-width:25}.orange{stroke:#f60}.red{stroke:#d40000}
-  </style>
-  <g transform="translate(6 6)">
-    <g style="animation:fade 2000ms ease-in-out 5ms infinite">
-      <path d="M58 168V70a50 50 0 0 1 50-50h20" class="orange" style="stroke-dasharray:200;stroke-dashoffset:200;animation:draw-orange 2000ms ease-out 5ms infinite"/>
-      <path d="M58 168v-30a50 50 0 0 1 50-50h20" class="red" style="stroke-dasharray:130;stroke-dashoffset:130;animation:draw-red 2000ms ease-out 5ms infinite"/>
-      <circle cx="142" cy="20" r="18" class="orange" style="opacity:0;animation:orange-circle 2000ms ease-out 5ms infinite"/>
-      <circle cx="142" cy="88" r="18" class="red" style="opacity:0;animation:red-circle 2000ms ease-out 5ms infinite"/>
-    </g>
-    <circle cx="58" cy="180" r="18" class="red"/>
-  </g>
-</svg>
+      @keyframes draw-orange{0%{stroke-dashoffset:232}25%{stroke-dashoffset:232}50%{stroke-dashoffset:0}to{stroke-dashoffset:0}}
+      @keyframes draw-red{0%{stroke-dashoffset:152}25%{stroke-dashoffset:0}50%,to{stroke-dashoffset:0}}
+      @keyframes red-circle{0%{opacity:0}20%{opacity:0;stroke-width:0}25%{opacity:1;stroke-width:17.6329}to{opacity:1;stroke-width:17.6329}}
+      @keyframes orange-circle{0%{opacity:0}45%{opacity:0;stroke-width:0}50%{opacity:1;stroke-width:17.6329}to{opacity:1;stroke-width:17.6329}}
+      @keyframes fade{0%,90%{opacity:1}to{opacity:0}}
+      .fade{animation:fade 2000ms ease-in-out 5ms infinite}
+      .draw-orange{stroke-dasharray:232;stroke-dashoffset:232;animation:draw-orange 2000ms ease-out 5ms infinite}
+      .draw-red{stroke-dasharray:152;stroke-dashoffset:152;animation:draw-red 2000ms ease-out 5ms infinite}
+      .dot-orange{opacity:0;animation:orange-circle 2000ms ease-out 5ms infinite}
+      .dot-red{opacity:0;animation:red-circle 2000ms ease-out 5ms infinite}
+      
+    </style><linearGradient
+       id="linearGradient22"><stop
+         style="stop-color:#99d1dc;stop-opacity:1;"
+         offset="0"
+         id="stop21" /><stop
+         style="stop-color:#ca9ee6;stop-opacity:1;"
+         offset="1"
+         id="stop22" /></linearGradient><linearGradient
+       id="linearGradient20"><stop
+         style="stop-color:#a6d28a;stop-opacity:1;"
+         offset="0"
+         id="stop19" /><stop
+         style="stop-color:#e6c890;stop-opacity:1;"
+         offset="1"
+         id="stop20" /></linearGradient><linearGradient
+       id="linearGradient18"><stop
+         style="stop-color:#e78284;stop-opacity:1;"
+         offset="0.00082937"
+         id="stop17" /><stop
+         style="stop-color:#ca9ee6;stop-opacity:1;"
+         offset="1"
+         id="stop18" /></linearGradient><linearGradient
+       id="linearGradient16"><stop
+         style="stop-color:#e78284;stop-opacity:1;"
+         offset="0"
+         id="stop15" /><stop
+         style="stop-color:#ca9ee6;stop-opacity:1;"
+         offset="1"
+         id="stop16" /></linearGradient><linearGradient
+       id="linearGradient10"><stop
+         style="stop-color:#ef9f76;stop-opacity:1;"
+         offset="0.40977994"
+         id="stop10" /><stop
+         style="stop-color:#e78284;stop-opacity:1;"
+         offset="1"
+         id="stop11" /></linearGradient><linearGradient
+       xlink:href="#linearGradient20"
+       id="linearGradient11"
+       x1="-30.277555"
+       y1="163.3743"
+       x2="66.70314"
+       y2="163.3743"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(43.872777)" /><linearGradient
+       xlink:href="#linearGradient18"
+       id="linearGradient12"
+       x1="-30.277555"
+       y1="203.34212"
+       x2="66.70314"
+       y2="203.34212"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(43.872777)" /><linearGradient
+       xlink:href="#linearGradient10"
+       id="linearGradient13"
+       x1="53.184593"
+       y1="83.73259"
+       x2="113.13634"
+       y2="82.593033"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(43.872777)" /><linearGradient
+       xlink:href="#linearGradient16"
+       id="linearGradient15"
+       x1="-34.479832"
+       y1="293.77396"
+       x2="4.6538177"
+       y2="250.94791"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(43.872777)" /><linearGradient
+       xlink:href="#linearGradient22"
+       id="linearGradient17"
+       gradientUnits="userSpaceOnUse"
+       x1="113.0111"
+       y1="160.24954"
+       x2="53.309822"
+       y2="159.11"
+       gradientTransform="translate(43.872777)" /></defs><g
+     id="layer1"
+     transform="translate(-58.523802,-55.651874)"><g
+       fill="none"
+       transform="matrix(0.65320449,0,0,0.65320449,88.283394,20.537746)"
+       id="g4"><g class="fade"><path
+         class="draw-orange"
+         stroke="#ff6600"
+         stroke-width="29.3881"
+         d="M 28.289271,257.71007 V 142.50877 A 58.776176,58.776176 0 0 1 87.065447,83.732588 h 23.510473"
+         id="path1"
+         style="stroke:url(#linearGradient11);stroke-opacity:1" /><path
+         class="draw-red"
+         stroke="#d40000"
+         stroke-width="29.3881"
+         d="M 28.289271,257.71007 V 222.44436 A 58.776176,58.776176 0 0 1 87.065447,163.66819 H 110.57592"
+         id="path2"
+         style="stroke:url(#linearGradient12);stroke-opacity:1" /><circle
+         class="dot-orange"
+         cx="127.03325"
+         cy="83.73259"
+         r="21.159424"
+         stroke="#ff6600"
+         stroke-width="17.6329"
+         id="circle2"
+         style="stroke:url(#linearGradient13);stroke-opacity:1" /><circle
+         class="dot-red"
+         cx="127.03325"
+         cy="163.6682"
+         r="21.159424"
+         stroke="#d40000"
+         stroke-width="17.6329"
+         id="circle3"
+         style="stroke:url(#linearGradient17);stroke-opacity:1" /></g><circle
+         cx="28.28927"
+         cy="271.81631"
+         r="21.159424"
+         stroke="#d40000"
+         stroke-width="17.6329"
+         id="circle4"
+         style="stroke:url(#linearGradient15);stroke-opacity:1" /></g></g></svg>
