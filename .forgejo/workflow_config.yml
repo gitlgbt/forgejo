@@ -1,6 +1,6 @@
 # upstream mirror
 UPSTREAM_MIRROR_REPO=https://codeberg.org/forgejo/forgejo.git
-UPSTREAM_MIRROR_BRANCH=forgejo # this is forgejo main branch (for now)
+UPSTREAM_MIRROR_BRANCH=forgejo
 UPSTREAM_MIRROR_TARGET_BRANCH=upstream-forgejo
 
 # staging images build
