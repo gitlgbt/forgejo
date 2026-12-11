@@ -1,0 +1,16 @@
+# Copyright 2026 The Gitlgbt Authors
+# SPDX-License-Identifier: MIT
+
+name: branch-mirror
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  mirror:
+    uses: fryrvo/workflow/git/branch-mirror/branch-mirror.yml@main
+    secrets:
+      MIRROR_USER: ${{ secrets.SYNC_USER }}
+      MIRROR_TOKEN: ${{ secrets.SYNC_TOKEN }}
