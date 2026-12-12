@@ -12,5 +12,5 @@ jobs:
   mirror:
     uses: fryrvo/workflow/.forgejo/workflows/git_branch-mirror.yml@main
     secrets:
-      MIRROR_USER: ${{ secrets.SYNC_USER }}
-      MIRROR_TOKEN: ${{ secrets.SYNC_TOKEN }}
+        MIRROR_USER: ${{ secrets.MIRROR_USER }}
+        MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
