@@ -3,6 +3,7 @@
   "extends": ["config:recommended"],
   "dependencyDashboard": true,
   "dependencyDashboardApproval": true,
+  "postUpdateOptions": ["gomodTidy"],
   "packageRules": [
     {
       "description": "Fork-owned Go dependencies: Renovate opens PRs by itself",
