@@ -1,0 +1,32 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "dependencyDashboard": true,
+  "dependencyDashboardApproval": true,
+  "packageRules": [
+    {
+      "description": "Fork-owned Go dependencies: Renovate opens PRs by itself",
+      "matchManagers": ["gomod"],
+      "matchPackageNames": [
+        "github.com/VictoriaMetrics/metrics",
+        "github.com/mattn/go-jsd",
+        "shirakumo.org/markless",
+        "go.opentelemetry.io/**"
+      ],
+      "dependencyDashboardApproval": false
+    },
+    {
+      "description": "Group the OpenTelemetry modules into one PR",
+      "matchPackageNames": ["go.opentelemetry.io/**"],
+      "groupName": "opentelemetry"
+    },
+    {
+      "description": "Fork-owned workflows",
+      "matchFileNames": [
+        ".forgejo/workflows/staging-image.yml",
+        ".forgejo/workflows/upstream-mirror.yml"
+      ],
+      "dependencyDashboardApproval": false
+    }
+  ]
+}

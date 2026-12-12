@@ -9,3 +9,4 @@
 /web_src/fomantic/build/** linguist-generated
 /web_src/fomantic/_site/globals/site.variables linguist-language=Less
 Dockerfile.* linguist-language=Dockerfile
+renovate.json merge=ours
