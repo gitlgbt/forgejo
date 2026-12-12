@@ -223,6 +223,7 @@ type UpdateProfileForm struct {
 	Visibility          structs.VisibleType
 	KeepActivityPrivate bool
 	KeepPronounsPrivate bool
+	IsBot               bool
 }
 
 // Validate validates the fields

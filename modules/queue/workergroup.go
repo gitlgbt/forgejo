@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"forgejo.org/modules/log"
+	"forgejo.org/modules/util/donotpanic"
 )
 
 var (
@@ -300,7 +301,7 @@ func (q *WorkerPoolQueue[T]) doRun() {
 			q.basePushForShutdown(unhandled...)
 			workerDone := make(chan struct{})
 			// the only way to wait for the workers, because the handlers do not have context to wait for
-			go func() { wg.wg.Wait(); close(workerDone) }()
+			go donotpanic.SafeFunc(func() { wg.wg.Wait(); close(workerDone) })
 			select {
 			case <-workerDone:
 				break
