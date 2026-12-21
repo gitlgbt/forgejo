@@ -24,7 +24,6 @@ import (
 
 	"forgejo.org/models/auth"
 	"forgejo.org/models/db"
-	"forgejo.org/modules/auth/openid"
 	"forgejo.org/modules/auth/password/hash"
 	"forgejo.org/modules/base"
 	"forgejo.org/modules/container"
@@ -38,6 +37,7 @@ import (
 	"forgejo.org/modules/util"
 	"forgejo.org/modules/validation"
 	"forgejo.org/services/otel"
+	repo_locking "forgejo.org/services/repository/locking"
 
 	"golang.org/x/text/runes"
 	"golang.org/x/text/transform"
@@ -798,6 +798,9 @@ func createUser(ctx context.Context, u *User, createdByAdmin bool, overwriteDefa
 		u.Name = setting.Service.UsernamePrefix + u.Name
 	}
 
+	// Prevent any other identity-modifying operations on the name until the create is complete.
+	defer repo_locking.LockOwnerNames(u.Name)()
+
 	// If a username is invalid as-is, check whether the username is meant
 	// for an ActivityPub account. Username constraints that belong to "foreign"
 	// ActivityPub servers, whose implementations we cannot control, are expected
@@ -1371,32 +1374,6 @@ func GetUserByEmailSimple(ctx context.Context, email string) (*User, error) {
 // GetUser checks if a user already exists
 func GetUser(ctx context.Context, user *User) (bool, error) {
 	return db.GetEngine(ctx).Get(user)
-}
-
-// GetUserByOpenID returns the user object by given OpenID if exists.
-func GetUserByOpenID(ctx context.Context, uri string) (*User, error) {
-	if len(uri) == 0 {
-		return nil, ErrUserNotExist{Name: uri}
-	}
-
-	uri, err := openid.Normalize(uri)
-	if err != nil {
-		return nil, err
-	}
-
-	log.Trace("Normalized OpenID URI: " + uri)
-
-	// Otherwise, check in openid table
-	oid := &UserOpenID{}
-	has, err := db.GetEngine(ctx).Where("uri=?", uri).Get(oid)
-	if err != nil {
-		return nil, err
-	}
-	if has {
-		return GetUserByID(ctx, oid.UID)
-	}
-
-	return nil, ErrUserNotExist{Name: uri}
 }
 
 // GetAdminUser returns the first administrator
