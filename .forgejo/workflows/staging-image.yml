@@ -16,7 +16,7 @@ jobs:
     runs-on: gitlgbt-ci
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set the version
         run: git tag "v18.0.0-dev-$(git rev-parse --short=10 HEAD)"
